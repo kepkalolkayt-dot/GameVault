@@ -30,6 +30,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.gamevault.ui.components.AppDrawerContent
 import com.example.gamevault.ui.screens.catalog.CatalogScreen
+import com.example.gamevault.ui.screens.details.DetailsScreen
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -107,7 +108,9 @@ fun AppNavigation() {
                     route = Screen.Details.route,
                     arguments = listOf(navArgument("gameId") { type = NavType.IntType })
                 ) {
-                    PlaceholderScreen(title = "Детали игры")
+                    DetailsScreen(
+                        onBackClick = { navController.popBackStack() }
+                    )
                 }
             }
         }
