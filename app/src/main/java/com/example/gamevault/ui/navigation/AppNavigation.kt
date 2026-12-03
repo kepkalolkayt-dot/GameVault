@@ -1,7 +1,5 @@
 package com.example.gamevault.ui.navigation
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
@@ -19,7 +17,6 @@ import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
@@ -29,8 +26,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.gamevault.ui.components.AppDrawerContent
+import com.example.gamevault.ui.screens.about.AboutScreen
 import com.example.gamevault.ui.screens.catalog.CatalogScreen
 import com.example.gamevault.ui.screens.details.DetailsScreen
+import com.example.gamevault.ui.screens.favorites.FavoritesScreen
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -99,10 +98,14 @@ fun AppNavigation() {
                     )
                 }
                 composable(Screen.Favorites.route) {
-                    PlaceholderScreen(title = "Избранное")
+                    FavoritesScreen(
+                        onGameClick = { gameId ->
+                            navController.navigate(Screen.Details.createRoute(gameId))
+                        }
+                    )
                 }
                 composable(Screen.About.route) {
-                    PlaceholderScreen(title = "О приложении")
+                    AboutScreen()
                 }
                 composable(
                     route = Screen.Details.route,
@@ -114,18 +117,5 @@ fun AppNavigation() {
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun PlaceholderScreen(title: String) {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.headlineMedium
-        )
     }
 }
