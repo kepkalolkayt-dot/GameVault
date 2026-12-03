@@ -29,6 +29,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.gamevault.ui.components.AppDrawerContent
+import com.example.gamevault.ui.screens.catalog.CatalogScreen
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -90,7 +91,11 @@ fun AppNavigation() {
                 modifier = Modifier.padding(innerPadding)
             ) {
                 composable(Screen.Catalog.route) {
-                    PlaceholderScreen(title = "Каталог игр")
+                    CatalogScreen(
+                        onGameClick = { gameId ->
+                            navController.navigate(Screen.Details.createRoute(gameId))
+                        }
+                    )
                 }
                 composable(Screen.Favorites.route) {
                     PlaceholderScreen(title = "Избранное")
