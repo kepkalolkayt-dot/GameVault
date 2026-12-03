@@ -10,5 +10,8 @@ data class Game(
     val publisher: String,
     val developer: String,
     val releaseDate: String,
-    val isFavorite: Boolean = false
+    val isFavorite: Boolean = false,
+    val status: String = "В планах",
+    val userRating: Int = 0,
+    val userNote: String = ""
 )
