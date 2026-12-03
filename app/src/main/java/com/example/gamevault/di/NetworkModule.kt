@@ -1,5 +1,6 @@
 package com.example.gamevault.di
 
+import com.example.gamevault.data.local.dao.FavoriteGameDao
 import com.example.gamevault.data.remote.FreeToGameApi
 import com.example.gamevault.data.repository.GameRepositoryImpl
 import com.example.gamevault.domain.repository.GameRepository
@@ -32,7 +33,10 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideGameRepository(api: FreeToGameApi): GameRepository {
-        return GameRepositoryImpl(api)
+    fun provideGameRepository(
+        api: FreeToGameApi,
+        favoriteDao: FavoriteGameDao
+    ): GameRepository {
+        return GameRepositoryImpl(api, favoriteDao)
     }
 }
